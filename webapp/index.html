@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мята Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=25">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="app.js?v=25" defer></script>
+</head>
+<body>
+  <div class="bg"></div>
+  <canvas id="snow"></canvas>
+
+  <main id="home" class="screen active">
+    <img class="logo" src="assets/logo.png" alt="Мята Lounge">
+    <div class="home-title">Мята Ленинский</div>
+
+
+    <button class="btn btn-main big" id="goBooking">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></svg>
+      <span>Забронировать столик</span>
+    </button>
+    <div class="btn-row">
+      <button class="btn btn-alt big" id="goMenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.3 7.6 4.8 4.5 5v12.5c3.1-.2 5.8.3 7.5 1.5 1.7-1.2 4.4-1.7 7.5-1.5V5c-3.1-.2-5.8.3-7.5 1.5zM12 6.5V19"/></svg>
+        <span>Наше меню</span>
+      </button>
+      <button class="btn btn-alt2 big" id="goHall">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/><path d="M3.5 13a1.8 1.8 0 0 1 3.6 0v1.5h9.8V13a1.8 1.8 0 0 1 3.6 0v4.5h-17z"/><path d="M6 17.5V19M18 17.5V19"/></svg>
+        <span>Схема зала</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+    <h2 class="sec-title">Мы на связи</h2>
+    <div class="socials">
+      <button class="soc" data-link="mapUrl" aria-label="Яндекс Карты"><img src="assets/yandex.png" alt=""><span>Как добраться</span></button>
+      <button class="soc" data-link="telegramUrl" aria-label="Telegram"><img src="assets/telegram.png" alt=""><span>Telegram</span></button>
+      <button class="soc" data-link="instagramUrl" aria-label="Instagram"><img src="assets/instagram.png" alt=""><span>Instagram</span></button>
+    </div>
+    <section class="hours-card" aria-label="График работы">
+      <div class="hours-heading"><span class="hours-mark">◷</span><div><strong>График работы</strong><small id="openStatus">Время московское</small></div></div>
+      <div class="hours-list">
+        <div data-days="1,2,3,4,0"><span>Пн – Чт, Вс</span><b>12:00–02:00</b></div>
+        <div data-days="5"><span>Пт</span><b>12:00–04:00</b></div>
+        <div data-days="6"><span>Сб</span><b>14:00–04:00</b></div>
+      </div>
+    </section>
+    <div class="info" id="address"></div>
+  </main>
+
+  <section id="hall" class="screen">
+    <button class="back" data-back>← Назад</button>
+    <h1>Схема зала</h1>
+    <div class="legend">
+      <span><i class="l free"></i>общий зал</span>
+      <span><i class="l dep"></i>VIP и PS5</span>
+    </div>
+    <svg class="floor" id="hallMap" viewBox="0 0 545 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема зала"></svg>
+  </section>
+
+  <section id="menu" class="screen">
+    <button class="back" data-back>← Назад</button>
+    <h1>Меню</h1>
+    <p class="hint">Нажмите на страницу, чтобы рассмотреть крупнее</p>
+    <img class="menu-img" src="assets/menu1.jpg" alt="Меню, страница 1" decoding="async">
+    <img class="menu-img" src="assets/menu2.jpg" alt="Меню, страница 2" decoding="async" loading="lazy">
+  </section>
+
+  <section id="booking" class="screen">
+    <button class="back" id="bookBack">← Назад</button>
+    <h1>Выберите время и место</h1>
+    <div class="slot">
+      <label>Дата и время (МСК)
+        <input type="datetime-local" id="dt">
+      </label>
+      <div class="guests">
+        <span>Гостей</span>
+        <button type="button" id="gMinus">−</button>
+        <input type="number" id="gCount" min="1" max="999" value="2" inputmode="numeric" aria-label="Число гостей">
+        <button type="button" id="gPlus">+</button>
+      </div>
+    </div>
+    <div id="choices" class="choices"></div>
+  </section>
+
+  <div class="overlay" id="overlay"></div>
+  <form class="sheet" id="sheet" novalidate>
+    <button type="button" class="x" id="sheetClose" aria-label="Закрыть">×</button>
+    <h2 id="sTitle"></h2>
+    <p class="sub" id="sSub"></p>
+    <div id="hoursBox" class="hours-box" hidden>
+      <p id="hNote" class="note"></p>
+      <div class="guests">
+        <span>Сколько часов</span>
+        <button type="button" id="hMinus" aria-label="Меньше часов">−</button>
+        <b id="hCount" aria-live="polite"></b>
+        <button type="button" id="hPlus" aria-label="Больше часов">+</button>
+      </div>
+    </div>
+    <label>Имя <input name="name" autocomplete="name" required></label>
+    <label>Телефон <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+7 (999) 123-45-67" required></label>
+    <label>Комментарий <input name="comment" placeholder="Необязательно"></label>
+    <button type="submit" class="btn btn-main" id="sSubmit">Забронировать</button>
+  </form>
+
+  <div class="lightbox" id="lightbox"><button type="button" class="lb-x" id="lbClose" aria-label="Закрыть">×</button><div class="lb-scroll"><img id="lbImg" alt=""></div></div>
+
+  <div class="done" id="done"><div><div class="ok">✓</div><p id="doneText"></p></div></div>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
