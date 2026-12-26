@@ -1,0 +1,13 @@
+{
+  "tables": [
+    {"id":"hall","name":"Общий зал","desc":"Свободная рассадка в основном зале","shared":true},
+    {"id":"vip3","name":"VIP караоке","group":"vip","desc":"Отдельная комната с караоке","deposit":4000,"photos":[],
+      "tariff":[
+        {"days":[0,1,2,3,4],"from":0,"to":48,"rate":4000,"min":2,"label":"Вс, Пн – Чт"},
+        {"days":[5,6],"from":0,"to":18,"rate":4000,"min":2,"label":"Пт – Сб до 18:00"},
+        {"days":[5,6],"from":18,"to":48,"rate":5000,"min":3,"label":"Пт – Сб после 18:00"}
+      ]},
+    {"id":"vip2","name":"VIP PS5","group":"vip","desc":"Отдельная комната с PlayStation 5","deposit":2000,"photos":[]},
+    {"id":"t5","name":"Столик с PS5","desc":"Стол с PlayStation 5 в зале","deposit":300,"photos":[]}
+  ]
+}
